@@ -1,0 +1,6 @@
+# 临时覆盖：把本地 backend 代码目录挂载进容器，跳过重建
+# 用法：docker compose -f docker-compose.yml -f docker-compose.nas.yml -f docker-compose.dev-code.yml up -d --no-build
+services:
+  backend:
+    volumes:
+      - ./backend:/app/backend

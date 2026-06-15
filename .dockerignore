@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.git/
+logs/*.log
+data/arbitrage.db
+data/historical/
+*.DS_Store
+frontend/node_modules/
+frontend/dist/

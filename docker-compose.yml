@@ -1,0 +1,42 @@
+name: cryptoarbitrage
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: CryptoArbitrage
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # 数据库和日志挂载到宿主机本地目录（iCloud 以外，避免 SQLite 锁问题）
+      # 路径在 ~/cryptoarbitrage-data / ~/cryptoarbitrage-logs，不随 Docker 卷删除
+      - ${HOME}/cryptoarbitrage-data:/app/data
+      - ${HOME}/cryptoarbitrage-logs:/app/logs
+      # 源码热更新（开发模式，避免每次改代码重新构建镜像）
+      - ./backend:/app/backend
+      # 配置文件热更新（只读挂载）
+      - ./backend/config/exchanges.yaml:/app/backend/config/exchanges.yaml:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: CryptoArbitrage-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+# 命名卷已替换为本地目录挂载，此处无需声明

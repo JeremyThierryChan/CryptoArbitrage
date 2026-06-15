@@ -1,0 +1,11 @@
+# NAS 历史数据挂载覆盖（与 docker-compose.yml 合并使用）
+# 通过 start.sh 自动检测 NAS 并决定是否应用此文件
+# 手动使用：docker compose -f docker-compose.yml -f docker-compose.nas.yml up -d
+services:
+  backend:
+    volumes:
+      - /Volumes/Projects/行情历史数据:/app/data/historical
+    environment:
+      - HISTORICAL_DATA_DIR=/app/data/historical
+      # 标记 NAS 模式：仅此 overlay 设置，base compose 缺省 → 后端据此区分 NAS / 本地回退
+      - NAS_ENABLED=1

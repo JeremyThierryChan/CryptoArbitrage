@@ -1,0 +1,110 @@
+# 交易所配置文件
+# enabled:  是否启用该交易所
+# testnet:  是否使用测试网/模拟盘（true = 测试模式，不动真实资金）
+#
+# Binance testnet → testnet.binancefuture.com（需在 testnet.binancefuture.com 单独申请 Key）
+# Bybit   testnet → api-testnet.bybit.com    （需在 testnet.bybit.com 单独申请 Key）
+# OKX     demo   → 正式 Key + 请求头 x-simulated-trading:1（OKX App 内开启模拟盘即可）
+
+exchanges:
+  binance:
+    enabled: true
+    label: "Binance"
+    testnet: true
+    # 正式盘 Key
+    api_key_env: BINANCE_API_KEY
+    api_secret_env: BINANCE_API_SECRET
+    # 测试网专用 Key（testnet: true 时使用）
+    testnet_api_key_env: BINANCE_TESTNET_API_KEY
+    testnet_api_secret_env: BINANCE_TESTNET_API_SECRET
+    default_leverage: 1
+    contract_type: swap
+
+  okx:
+    enabled: true
+    label: "OKX"
+    testnet: true
+    # OKX Demo 与正式盘共用同一套 Key，只需加请求头
+    api_key_env: OKX_API_KEY
+    api_secret_env: OKX_API_SECRET
+    passphrase_env: OKX_PASSPHRASE
+    default_leverage: 1
+    contract_type: swap
+
+  bybit:
+    enabled: true
+    label: "Bybit"
+    testnet: true
+    # 正式盘 Key
+    api_key_env: BYBIT_API_KEY
+    api_secret_env: BYBIT_API_SECRET
+    # 测试网专用 Key
+    testnet_api_key_env: BYBIT_TESTNET_API_KEY
+    testnet_api_secret_env: BYBIT_TESTNET_API_SECRET
+    default_leverage: 1
+    contract_type: swap
+
+  gate:
+    enabled: false
+    label: "Gate.io"
+    testnet: false
+    api_key_env: GATE_API_KEY
+    api_secret_env: GATE_API_SECRET
+    default_leverage: 1
+    contract_type: swap
+
+  bitget:
+    enabled: false
+    label: "Bitget"
+    testnet: false
+    api_key_env: BITGET_API_KEY
+    api_secret_env: BITGET_API_SECRET
+    passphrase_env: BITGET_PASSPHRASE
+    default_leverage: 1
+    contract_type: swap
+
+  mexc:
+    enabled: false
+    label: "MEXC"
+    testnet: false
+    api_key_env: MEXC_API_KEY
+    api_secret_env: MEXC_API_SECRET
+    default_leverage: 1
+    contract_type: swap
+
+  htx:
+    enabled: false
+    label: "HTX (Huobi)"
+    testnet: false
+    api_key_env: HTX_API_KEY
+    api_secret_env: HTX_API_SECRET
+    default_leverage: 1
+    contract_type: swap
+
+  kucoin:
+    enabled: false
+    label: "KuCoin"
+    testnet: false
+    api_key_env: KUCOIN_API_KEY
+    api_secret_env: KUCOIN_API_SECRET
+    passphrase_env: KUCOIN_PASSPHRASE
+    default_leverage: 1
+    contract_type: swap
+
+  kraken:
+    enabled: false
+    label: "Kraken"
+    testnet: false
+    api_key_env: KRAKEN_API_KEY
+    api_secret_env: KRAKEN_API_SECRET
+    default_leverage: 1
+    contract_type: swap
+
+  dydx:
+    enabled: false
+    label: "dYdX"
+    testnet: false
+    api_key_env: DYDX_API_KEY
+    api_secret_env: DYDX_API_SECRET
+    default_leverage: 1
+    contract_type: swap
